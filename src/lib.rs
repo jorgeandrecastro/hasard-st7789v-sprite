@@ -4,10 +4,9 @@
 //! # hazard3-st7789v-sprite
 //!
 //! Piskel-style sprite and animation engine with a RAM framebuffer
-//! for the 240×320 ST7789V display, part of the independent
-//! [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async).
-//! The default time backend is `hazard3-time`; for upstream Embassy,
-//! disable default features and enable `time-upstream`.
+//! for the 240×320 ST7789V display. The default RISC-V backend uses
+//! [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async);
+//! ARM targets use Embassy when the `arm` feature is selected.
 //!
 //! ```no_run
 //! use embedded_hal::digital::OutputPin;

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0
+
+### Changed
+- Updated the backend selection to the `hazard3-st7789v` 0.10 driver.
+- Added mutually exclusive `riscv` and `arm` features:
+  - `riscv` is the default and uses Hazard3 Async time and synchronization;
+  - `arm` uses Embassy time and synchronization.
+- Updated package and API documentation for RISC-V and ARM targets.
+- Updated package version metadata to 0.7.0.
+
 ## 0.5.0
 
 ### Hazard3 migration

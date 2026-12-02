@@ -1,11 +1,11 @@
 # hazard3-st7789v-sprite
 
-A **Piskel**-style sprite and animation engine with a **RAM framebuffer**
-for the **ST7789V** display (240×320). It is part of the independent
+An async `no_std` **Piskel**-style sprite and animation engine with an
+optional **RAM framebuffer** for the **ST7789V** SPI display (240×320).
+RISC-V targets use the independent
 [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async) ecosystem,
-which targets, among others, the RP2350's Hazard3 RISC-V cores. It uses
-`hazard3-st7789v` and the `embedded-hal` traits; an upstream Embassy time
-backend is also available as an option.
+while ARM targets use Embassy. It is built on `hazard3-st7789v` and the
+`embedded-hal` / `embedded-hal-async` traits.
 
 [![Crates.io](https://img.shields.io/crates/v/hazard3-st7789v-sprite.svg)](https://crates.io/crates/hazard3-st7789v-sprite)
 [![Docs.rs](https://docs.rs/hazard3-st7789v-sprite/badge.svg)](https://docs.rs/hazard3-st7789v-sprite)
@@ -71,31 +71,29 @@ your `Cargo.toml`:
 
 ```toml
 [dependencies]
-hazard3-st7789v-sprite = "0.6"
-hazard3-st7789v        = "0.9"
+hazard3-st7789v-sprite = "0.7"
+hazard3-st7789v        = "0.10"
 embedded-hal           = "1.0"
 embedded-hal-async     = "1.0"
 ```
 
-By default, `time-hazard3` selects `hazard3-time` through the driver.
-The application must configure a compatible Hazard3 time driver and runtime;
-see the [Hazard3 Async quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
-Use Hazard3 runtime crates together rather than mixing their time drivers
-with upstream Embassy.
+The default `riscv` feature selects Hazard3 time and synchronization
+backends. Configure a compatible Hazard3 time driver and runtime; see the
+[Hazard3 Async quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
 
-To use upstream Embassy instead, disable default features and select
-`time-upstream` for both crates:
+For ARM targets, disable the default feature and select `arm` for both
+crates:
 
 ```toml
 [dependencies]
-hazard3-st7789v-sprite = { version = "0.6", default-features = false, features = ["time-upstream"] }
-hazard3-st7789v = { version = "0.9", default-features = false, features = ["time-upstream"] }
+hazard3-st7789v-sprite = { version = "0.7", default-features = false, features = ["arm"] }
+hazard3-st7789v = { version = "0.10", default-features = false, features = ["arm"] }
 ```
 
-This configuration requires an upstream Embassy time driver and runtime.
-Exactly one of the `time-hazard3` or `time-upstream` backends must be
-enabled. Cargo features are additive across dependencies, so configure all
-crates using this driver consistently.
+The ARM configuration uses Embassy time and synchronization. The `riscv`
+and `arm` backends are mutually exclusive. Cargo features are additive
+across dependencies, so configure all crates using the selected backend
+consistently.
 
 The crate is `#![no_std]` and `#![forbid(unsafe_code)]`: it has no `alloc`
 dependency and uses no `unsafe` in the library itself.
