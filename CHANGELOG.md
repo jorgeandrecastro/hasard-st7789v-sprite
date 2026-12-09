@@ -3,22 +3,22 @@
 ## 0.7.0
 
 ### Changed
-- Updated the backend selection to the `hazard3-st7789v` 0.10 driver.
+- Updated the backend selection to the `hasard-st7789v` 0.10 driver.
 - Added mutually exclusive `riscv` and `arm` features:
-  - `riscv` is the default and uses Hazard3 Async time and synchronization;
+  - `riscv` is the default and uses Hasard Async time and synchronization;
   - `arm` uses Embassy time and synchronization.
 - Updated package and API documentation for RISC-V and ARM targets.
 - Updated package version metadata to 0.7.0.
 
 ## 0.5.0
 
-### Hazard3 migration
-- Renamed `embassy-st7789v-sprite` to `hazard3-st7789v-sprite`;
-  the Rust import is now `hazard3_st7789v_sprite`.
-- Replaced the driver with `hazard3-st7789v` 0.8. Re-exported types now
+### Hasard migration
+- Renamed `embassy-st7789v-sprite` to `hasard-st7789v-sprite`;
+  the Rust import is now `hasard_st7789v_sprite`.
+- Replaced the driver with `hasard-st7789v` 0.8. Re-exported types now
   come from this driver and are not interchangeable with those from the
   old `embassy-st7789v` package.
-- `time-hazard3` is enabled by default; `time-upstream` allows using
+- `time-hasard` is enabled by default; `time-upstream` allows using
   upstream Embassy when default features are disabled. Exactly one time
   backend must be selected.
 - The legacy `embassy-st7789v-sprite` package was yanked from new crates.io

@@ -1,14 +1,14 @@
-# hazard3-st7789v-sprite
+# hasard-st7789v-sprite
 
 An async `no_std` **Piskel**-style sprite and animation engine with an
 optional **RAM framebuffer** for the **ST7789V** SPI display (240×320).
 RISC-V targets use the independent
-[Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async) ecosystem,
-while ARM targets use Embassy. It is built on `hazard3-st7789v` and the
+[Hasard Async](https://github.com/jorgeandrecastro/hasard-async) ecosystem,
+while ARM targets use Embassy. It is built on `hasard-st7789v` and the
 `embedded-hal` / `embedded-hal-async` traits.
 
-[![Crates.io](https://img.shields.io/crates/v/hazard3-st7789v-sprite.svg)](https://crates.io/crates/hazard3-st7789v-sprite)
-[![Docs.rs](https://docs.rs/hazard3-st7789v-sprite/badge.svg)](https://docs.rs/hazard3-st7789v-sprite)
+[![Crates.io](https://img.shields.io/crates/v/hasard-st7789v-sprite.svg)](https://crates.io/crates/hasard-st7789v-sprite)
+[![Docs.rs](https://docs.rs/hasard-st7789v-sprite/badge.svg)](https://docs.rs/hasard-st7789v-sprite)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 
 
@@ -71,23 +71,23 @@ your `Cargo.toml`:
 
 ```toml
 [dependencies]
-hazard3-st7789v-sprite = "0.7"
-hazard3-st7789v        = "0.10"
+hasard-st7789v-sprite = "0.7"
+hasard-st7789v        = "0.10"
 embedded-hal           = "1.0"
 embedded-hal-async     = "1.0"
 ```
 
-The default `riscv` feature selects Hazard3 time and synchronization
-backends. Configure a compatible Hazard3 time driver and runtime; see the
-[Hazard3 Async quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
+The default `riscv` feature selects Hasard time and synchronization
+backends. Configure a compatible Hasard time driver and runtime; see the
+[Hasard Async quick start](https://github.com/jorgeandrecastro/hasard-async#quick-start).
 
 For ARM targets, disable the default feature and select `arm` for both
 crates:
 
 ```toml
 [dependencies]
-hazard3-st7789v-sprite = { version = "0.7", default-features = false, features = ["arm"] }
-hazard3-st7789v = { version = "0.10", default-features = false, features = ["arm"] }
+hasard-st7789v-sprite = { version = "0.7", default-features = false, features = ["arm"] }
+hasard-st7789v = { version = "0.10", default-features = false, features = ["arm"] }
 ```
 
 The ARM configuration uses Embassy time and synchronization. The `riscv`
@@ -103,9 +103,9 @@ dependency and uses no `unsafe` in the library itself.
 The former `embassy-st7789v-sprite` package was yanked to avoid confusion
 with upstream Embassy: existing lockfiles can still resolve it, but new
 dependency resolution normally will not select it. Replace it with
-`hazard3-st7789v-sprite` and change the `embassy_st7789v_sprite` import to
-`hazard3_st7789v_sprite`. Also replace `embassy-st7789v` and its import
-with `hazard3-st7789v` and `hazard3_st7789v`: types from these two drivers
+`hasard-st7789v-sprite` and change the `embassy_st7789v_sprite` import to
+`hasard_st7789v_sprite`. Also replace `embassy-st7789v` and its import
+with `hasard-st7789v` and `hasard_st7789v`: types from these two drivers
 are distinct and not interchangeable. The engine API remains unchanged.
 These changes do not themselves publish or yank packages on crates.io.
 
@@ -114,7 +114,7 @@ These changes do not themselves publish or yank packages on crates.io.
 ```rust
 use embedded_hal::digital::OutputPin;
 use embedded_hal_async::spi::SpiDevice;
-use hazard3_st7789v_sprite::{Color, PiskelSprite, SpriteEngine, St7789v, FB_SIZE, TRANSPARENT_KEY};
+use hasard_st7789v_sprite::{Color, PiskelSprite, SpriteEngine, St7789v, FB_SIZE, TRANSPARENT_KEY};
 
 // Sprite exported from Piskel: 4 frames of 16x16 RGB565 pixels.
 static HERO_PIXELS: [u16; 16 * 16 * 4] = [ /* ... exported data ... */ TRANSPARENT_KEY; 16 * 16 * 4];
@@ -202,7 +202,7 @@ Since 0.2, this crate has exposed extended codes for scientific text
 (λ, θ, π, Δ, °, ±, ×, ÷, √, ∞, ≈, ≤, ≥). **Since 0.4**, these symbols
 are directly supported by [`SpriteEngine::draw_str`] and written to the
 local framebuffer (a 5×7 font duplicated in this crate, independently of
-the one in `hazard3-st7789v`).
+the one in `hasard-st7789v`).
 
 These characters are not ASCII: they are represented by bytes in the
 `0x80..=0x8C` range, exposed as constants for use in `&[u8]` arrays;
@@ -220,7 +220,7 @@ These characters are not ASCII: they are represented by bytes in the
 before a single `flush()`:
 
 ```rust
-use hazard3_st7789v_sprite::{Color, DEGREE, APPROX, TIMES, LAMBDA};
+use hasard_st7789v_sprite::{Color, DEGREE, APPROX, TIMES, LAMBDA};
 
 // "T=25°C"
 engine.draw_str(8, 190, &[b'T', b'=', b'2', b'5', DEGREE, b'C'], Color::YELLOW, Color::BLACK);
@@ -230,7 +230,7 @@ engine.draw_str(8, 210, &[b'R', APPROX, b'3', b'.', b'1', b'4', TIMES, LAMBDA], 
 ```
 
 > ℹ️ Unlike earlier versions, there is no need to go through
-> `engine.driver()` or the `hazard3-st7789v` methods `draw_str`/`draw_str_buf`:
+> `engine.driver()` or the `hasard-st7789v` methods `draw_str`/`draw_str_buf`:
 > `SpriteEngine` now handles its own text rendering in the same framebuffer
 > as the sprites.
 
@@ -314,7 +314,7 @@ engine.draw_sprite(&HERO_SPRITE, 100, 200, frame_idx); // hero, current frame
 | `draw_f32` | `fn draw_f32(&mut self, x: i16, y: i16, val: f32, decimals: u8, fg: Color, bg: Color) -> i16` | Displays a float with `decimals` digits after the decimal point; handles `NaN`/`+Inf`/`-Inf`. |
 
 These methods use a **locally duplicated 5×7 font** in this crate (the same
-glyphs/indices as `hazard3-st7789v`) to write directly into the shared
+glyphs/indices as `hasard-st7789v`) to write directly into the shared
 framebuffer. Otherwise, text would be sent over a separate SPI path from
 the rest of the scene, causing visible flicker on each frame.
 
@@ -322,7 +322,7 @@ the rest of the scene, causing visible flicker on each frame.
 engine.draw_str(8, 195, b"LAMAS: ", Color::WHITE, Color::BLACK);
 engine.draw_u32(62, 195, 3, Color::YELLOW, Color::BLACK);
 let x = engine.draw_f32(8, 210, 23.5, 1, Color::CYAN, Color::BLACK);
-engine.draw_str(x, 210, &[hazard3_st7789v_sprite::DEGREE, b'C'], Color::CYAN, Color::BLACK);
+engine.draw_str(x, 210, &[hasard_st7789v_sprite::DEGREE, b'C'], Color::CYAN, Color::BLACK);
 ```
 
 #### Sending to the display (asynchronous, SPI)
@@ -397,7 +397,7 @@ static COIN_SPRITE: PiskelSprite = PiskelSprite {
 - The framebuffer occupies **153,600 bytes** of RAM; ensure your
   microcontroller has enough memory for the rest of the application.
 - `flush()` sends the entire framebuffer in a single continuous SPI
-  stream using `St7789v::blit_u16` from `hazard3-st7789v`: the write
+  stream using `St7789v::blit_u16` from `hasard-st7789v`: the write
   window is opened once and all pixels are transferred as a block,
   enabling much more efficient transfers (DMA is possible depending
   on the driver/platform).

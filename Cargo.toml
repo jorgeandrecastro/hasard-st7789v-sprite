@@ -1,26 +1,26 @@
 [package]
 edition       = "2024"
-name          = "hazard3-st7789v-sprite"
+name          = "hasard-st7789v-sprite"
 version       = "0.7.0"
 authors       = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
-description   = "Async no_std ST7789V SPI display driver for RISC-V via Hazard3 Async and ARM via Embassy, with optional framebuffer support."
-documentation = "https://docs.rs/hazard3-st7789v-sprite"
+description   = "Async no_std ST7789V SPI display driver for RISC-V via Hasard Async and ARM via Embassy, with optional framebuffer support."
+documentation = "https://docs.rs/hasard-st7789v-sprite"
 readme        = "README.md"
-keywords      = ["hazard3", "st7789v", "sprite", "animation", "no-std"]
+keywords      = ["hasard", "st7789v", "sprite", "animation", "no-std"]
 categories    = ["embedded", "no-std", "hardware-support"]
 license = "MIT OR Apache-2.0"
-repository    = "https://github.com/jorgeandrecastro/hazard3-st7789v-sprite"
+repository    = "https://github.com/jorgeandrecastro/hasard-st7789v-sprite"
 
 [lib]
-name = "hazard3_st7789v_sprite"
+name = "hasard_st7789v_sprite"
 path = "src/lib.rs"
 
 [features]
 default = ["riscv"]
-riscv = ["hazard3-st7789v/riscv"]
-arm = ["hazard3-st7789v/arm"]
+riscv = ["hasard-st7789v/riscv"]
+arm = ["hasard-st7789v/arm"]
 
-[dependencies.hazard3-st7789v]
+[dependencies.hasard-st7789v]
 version = "0.10"
 default-features = false
 

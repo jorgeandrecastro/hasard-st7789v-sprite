@@ -9,12 +9,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
-name = "cfg-if"
-version = "1.0.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-
-[[package]]
 name = "critical-section"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -31,25 +25,24 @@ dependencies = [
 
 [[package]]
 name = "embassy-sync"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
+checksum = "23c06913a13bb2873162c05f7177f2f59c4835808a829c7c7315588463ae1c53"
 dependencies = [
- "cfg-if",
  "critical-section",
  "embedded-io-async",
  "futures-core",
  "futures-sink",
  "heapless",
+ "mutex-traits",
 ]
 
 [[package]]
 name = "embassy-time"
-version = "0.5.1"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "592b0c143ec626e821d4d90da51a2bd91d559d6c442b7c74a47d368c9e23d97a"
+checksum = "1652ffc1adabf45158c1d03766cce56726ec9b39c869c06df4d4f46cf7192595"
 dependencies = [
- "cfg-if",
  "critical-section",
  "document-features",
  "embassy-time-driver",
@@ -61,9 +54,9 @@ dependencies = [
 
 [[package]]
 name = "embassy-time-driver"
-version = "0.2.2"
+version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ee71af1b3a0deaa53eaf2d39252f83504c853646e472400b763060389b9fcc9"
+checksum = "8e63151c2a3f1f2a4e632de8e96430681b4cac6c4ed45dfcc47a2329a8829916"
 dependencies = [
  "document-features",
 ]
@@ -110,9 +103,9 @@ dependencies = [
 
 [[package]]
 name = "futures-core"
-version = "0.3.33"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2cd50c473c80f6d7c3670a752354b8e569b1a7cbfdc0419ec88e5edad85e0dc7"
+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
 name = "futures-sink"
@@ -121,43 +114,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
 
 [[package]]
-name = "hash32"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
-dependencies = [
- "byteorder",
-]
-
-[[package]]
-name = "hazard3-st7789v"
+name = "hasard-st7789v"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "775af52bcf93ff5d78f53f505ebb0a388aa2668eaecf9ff1051e99b471cbb3f8"
+checksum = "97786c07ee04051b5fa872a26435032d03af6ad46dd66e6a59f13fe503747f04"
 dependencies = [
  "embassy-sync",
  "embassy-time",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
- "hazard3-sync",
- "hazard3-time",
- "hazard3-time-driver",
+ "hasard-sync",
+ "hasard-time",
+ "hasard-time-driver",
 ]
 
 [[package]]
-name = "hazard3-st7789v-sprite"
+name = "hasard-st7789v-sprite"
 version = "0.7.0"
 dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
- "hazard3-st7789v",
+ "hasard-st7789v",
 ]
 
 [[package]]
-name = "hazard3-sync"
-version = "0.3.1"
+name = "hasard-sync"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4550f34115cca1ccafcbb0b8a942cd2f1c695a04784605e6b7572dc3a10ba819"
+checksum = "19a32fa6435cdfeae73e0ab3b695b37cf6f85d57166e2d41c09f1638f2363653"
 dependencies = [
  "critical-section",
  "embedded-io-async",
@@ -167,10 +151,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "hazard3-time"
-version = "0.5.0"
+name = "hasard-time"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "726e354884105ab441ce2b4fac55592ac9004ae0f1b45b57d941d10ade6ffed0"
+checksum = "22721035951279e334a7532363f4ea9c7c4958c9b1a90d48633bcdbae6b46ef4"
 dependencies = [
  "critical-section",
  "document-features",
@@ -178,16 +162,25 @@ dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
  "futures-core",
- "hazard3-time-driver",
+ "hasard-time-driver",
 ]
 
 [[package]]
-name = "hazard3-time-driver"
+name = "hasard-time-driver"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97c6a061b0f823a1c8d9aada98b05c9a9ff54d9d0cba884261be882819e9eafb"
+checksum = "af10063083903007f55c1c0308892624dd66c698d30cdd5f2afa3aa6eaae2c02"
 dependencies = [
  "document-features",
+]
+
+[[package]]
+name = "hash32"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47d60b12902ba28e2730cd37e95b8c9223af2808df9e902d4df49588d1470606"
+dependencies = [
+ "byteorder",
 ]
 
 [[package]]
@@ -202,9 +195,15 @@ dependencies = [
 
 [[package]]
 name = "litrs"
-version = "1.0.0"
+version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
+checksum = "02b614978e47ce529faee66579f2b2fe19c94aa96d910a6a9a8043b2b02d8175"
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"

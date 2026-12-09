@@ -1,18 +1,18 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
-//! # hazard3-st7789v-sprite
+//! # hasard-st7789v-sprite
 //!
 //! Piskel-style sprite and animation engine with a RAM framebuffer
 //! for the 240×320 ST7789V display. The default RISC-V backend uses
-//! [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async);
+//! [Hasard Async](https://github.com/jorgeandrecastro/hasard-async);
 //! ARM targets use Embassy when the `arm` feature is selected.
 //!
 //! ```no_run
 //! use embedded_hal::digital::OutputPin;
 //! use embedded_hal_async::spi::SpiDevice;
-//! use hazard3_st7789v::St7789v;
-//! use hazard3_st7789v_sprite::{Color, SpriteEngine, FB_SIZE};
+//! use hasard_st7789v::St7789v;
+//! use hasard_st7789v_sprite::{Color, SpriteEngine, FB_SIZE};
 //!
 //! async fn draw<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(
 //!     display: &mut St7789v<SPI, DC, RST>,
@@ -39,9 +39,9 @@
 //! in RAM from sending it as a block. It limits visible updates during
 //! composition, without guaranteeing tear-free display updates.
 //!
-//! ## Why use a local font instead of the one in `hazard3-st7789v`?
+//! ## Why use a local font instead of the one in `hasard-st7789v`?
 //!
-//! `St7789v::draw_str` (in `hazard3-st7789v`) writes **directly over SPI**,
+//! `St7789v::draw_str` (in `hasard-st7789v`) writes **directly over SPI**,
 //! outside any framebuffer. This crate uses its own `[u16; FB_SIZE]` buffer,
 //! composed in RAM and sent as a block via [`SpriteEngine::flush`]. Text must
 //! therefore be written to *this* buffer to stay synchronized with sprites;
@@ -52,7 +52,7 @@ use embedded_hal::digital::OutputPin;
 use embedded_hal_async::spi::SpiDevice;
 
 // Re-export types and symbols useful to the end user.
-pub use hazard3_st7789v::{
+pub use hasard_st7789v::{
     Color, NoPin, St7789v, St7789vBuffered,
     APPROX, DEGREE, DELTA, DIVIDE, GE, INFINITY, LAMBDA, LE, PI, PLUS_MINUS, SQRT, THETA, TIMES,
 };
@@ -70,7 +70,7 @@ pub const FB_SIZE: usize = SCREEN_W * SCREEN_H; // 76,800 pixels → 153,600 byt
 pub const TRANSPARENT_KEY: u16 = 0xF81F;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 5×7 bitmap font: local copy, independent of hazard3-st7789v.
+// 5×7 bitmap font: local copy, independent of hasard-st7789v.
 // The same glyphs and indices as the driver's font keep the appearance consistent.
 // ─────────────────────────────────────────────────────────────────────────────
 
